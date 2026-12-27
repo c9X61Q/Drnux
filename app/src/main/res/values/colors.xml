@@ -1,0 +1,27 @@
+<resources>
+    <color name="drPrimary">#006B54</color>
+    <color name="drOnPrimary">#FFFFFF</color>
+    <color name="drPrimaryContainer">#9DF5D5</color>
+    <color name="drOnPrimaryContainer">#004232</color>
+    <color name="drSecondary">#48645A</color>
+    <color name="drOnSecondary">#FFFFFF</color>
+    <color name="drSecondaryContainer">#D2E9E0</color>
+    <color name="drOnSecondaryContainer">#193E34</color>
+    <color name="drTertiary">#426278</color>
+    <color name="drOnTertiary">#FFFFFF</color>
+    <color name="drTertiaryContainer">#CAE7FF</color>
+    <color name="drOnTertiaryContainer">#22485B</color>
+    <color name="drSurface">#F7FAF7</color>
+    <color name="drOnSurface">#171D1A</color>
+    <color name="drOnSurfaceVariant">#414944</color>
+    <color name="drSurfaceVariant">#DEE5DF</color>
+    <color name="drSurfaceContainerLowest">#FFFFFF</color>
+    <color name="drSurfaceContainerLow">#F0F5F1</color>
+    <color name="drSurfaceContainer">#EAF0EC</color>
+    <color name="drSurfaceContainerHigh">#E4EBE6</color>
+    <color name="drSurfaceContainerHighest">#DEE5E0</color>
+    <color name="drOutline">#707974</color>
+    <color name="drOutlineVariant">#C0C9C3</color>
+    <color name="drError">#BA1A1A</color>
+    <color name="drOnError">#FFFFFF</color>
+</resources>

@@ -1,0 +1,122 @@
+#!/bin/sh
+set -eu
+cd /root
+export XDG_RUNTIME_DIR=/run/drnux XDG_SESSION_TYPE=wayland
+export LIBGL_ALWAYS_SOFTWARE=1 QT_QUICK_BACKEND=software
+export USER="$(id -un 2>/dev/null || echo root)" LOGNAME="$(id -un 2>/dev/null || echo root)"
+case "$1" in
+  touch) exec weston-simple-touch ;;
+  desktop)
+    if [ "$2" != WESTON ]; then exec dbus-run-session -- "$0" session "$2" "$3" "$4"; fi ;;
+  session) ;;
+  *) exit 2 ;;
+esac
+# Weston keeps the Android Wayland socket and the nested client socket separate.
+start_weston() {
+    if weston --help 2>&1 | grep -q -- '--renderer'; then backend=wayland; renderer=--renderer=pixman
+    else backend=wayland-backend.so; renderer=--use-pixman; fi
+    exec weston --backend="$backend" "$renderer" --fullscreen --idle-time=0 --socket=desktop
+}
+wait_socket() {
+    i=0
+    until [ -S "$1" ] && { [ "$#" -lt 3 ] || [ "$(stat -c '%i:%z' "$1" 2>/dev/null || true)" != "$3" ]; }; do
+        kill -0 "$2"
+        i=$((i+1))
+        [ "$i" -lt 200 ] || { echo "Timeout: $1"; exit 1; }
+        sleep 0.1
+    done
+}
+start_nested_weston() {
+    socket="$XDG_RUNTIME_DIR/desktop"
+    previous=$(stat -c '%i:%z' "$socket" 2>/dev/null || true)
+    start_weston &
+    parent=$!
+    wait_socket "$socket" "$parent" "$previous"
+    export WAYLAND_DISPLAY=desktop
+}
+xserver() {
+    n=$((100 + $$ % 30000))
+    export DISPLAY=:$n XAUTHORITY="$XDG_RUNTIME_DIR/Xauthority"
+    touch "$XAUTHORITY"
+    xauth -f "$XAUTHORITY" add "$DISPLAY" . "$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+    Xwayland "$DISPLAY" -auth "$XAUTHORITY" -nolisten tcp -noreset -shm -fullscreen -geometry "${3}x${4}" &
+    xpid=$!
+    wait_socket "/tmp/.X11-unix/X$n" "$xpid"
+}
+prefer_x11_mode() {
+    # XWayland lists larger compatibility modes first. Give Mutter the
+    # current mode with its precise refresh rate so it keeps the screen size.
+    mode=$(LC_ALL=C xrandr --current --verbose | awk -v size="$1" '
+        $1 ~ /^XWAYLAND[0-9]+$/ && $2 == "connected" { output = $1 }
+        $1 == size && $0 ~ /\*current/ { clock = $3 + 0; htotal = 0 }
+        clock && $1 == "h:" { htotal = $9 }
+        htotal && $1 == "v:" && $9 > 0 && output != "" {
+            printf "%s %.6f\n", output, clock * 1000000 / (htotal * $9); exit
+        }')
+    if [ -z "$mode" ]; then echo "Cannot determine current XWayland mode ($1)"; return 1; fi
+    connector=${mode% *}
+    refresh=${mode##* }
+    cat > "$bus_dir/monitors.xml" <<EOF
+<monitors version="2">
+  <configuration>
+    <layoutmode>physical</layoutmode>
+    <logicalmonitor>
+      <x>0</x><y>0</y><scale>1</scale><primary>yes</primary>
+      <monitor>
+        <monitorspec>
+          <connector>$connector</connector><vendor>unknown</vendor><product>unknown</product><serial>unknown</serial>
+        </monitorspec>
+        <mode><width>$2</width><height>$3</height><rate>$refresh</rate></mode>
+      </monitor>
+    </logicalmonitor>
+  </configuration>
+</monitors>
+EOF
+    export XDG_CONFIG_DIRS="$bus_dir:${XDG_CONFIG_DIRS:-/etc/xdg}"
+}
+cleanup() {
+    for pid in ${xpid:-} ${parent:-} ${bus:-}; do kill "$pid" 2>/dev/null || true; done
+    if [ -n "${bus_dir:-}" ]; then
+        rm -f "$bus_dir/socket" "$bus_dir/monitors.xml"
+        rmdir "$bus_dir" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+case "$2" in
+  WESTON) start_weston ;;
+  XFCE)
+    start_nested_weston
+    xserver "$@"
+    unset WAYLAND_DISPLAY
+    export XDG_SESSION_TYPE=x11 GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb XDG_CURRENT_DESKTOP=XFCE
+    xfce4-session ;;
+  KDE)
+    export XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true QT_QPA_PLATFORM=wayland
+    kwin_wayland --socket desktop --width "$3" --height "$4" plasmashell ;;
+  GNOME|MOBILE)
+    export XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome
+    if [ "$2" = MOBILE ]; then
+        export G_RESOURCE_OVERLAYS=/org/gnome/shell=/usr/local/share/drnux/shell
+    fi
+    # Shell connects to both buses during startup. Provide a private endpoint
+    # for its system-bus connection even when the guest has no system services.
+    bus_dir=$(mktemp -d "$XDG_RUNTIME_DIR/bus.XXXXXX")
+    export DBUS_SYSTEM_BUS_ADDRESS="unix:path=$bus_dir/socket"
+    dbus-daemon --session --nofork --address="$DBUS_SYSTEM_BUS_ADDRESS" &
+    bus=$!
+    wait_socket "$bus_dir/socket" "$bus"
+    if gnome-shell --help 2>&1 | grep -q -- '--devkit'; then
+        gnome-shell --wayland --devkit --wayland-display=desktop
+    else
+        # The older nested Wayland backend clips its X11 stage on this software
+        # rendering stack. The X11 session uses the full output via Weston.
+        start_nested_weston
+        xserver "$@"
+        prefer_x11_mode "${3}x${4}" "$3" "$4"
+        unset WAYLAND_DISPLAY
+        export XDG_SESSION_TYPE=x11 GDK_BACKEND=x11
+        gnome-shell --x11
+    fi ;;
+  *) exit 2 ;;
+esac

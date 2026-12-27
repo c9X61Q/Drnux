@@ -1,0 +1,37 @@
+<resources>
+    <attr name="tonalButtonStyle" format="reference" />
+    <style name="Theme.Drnux" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="tonalButtonStyle">@style/Widget.Material3.Button.TonalButton</item>
+        <item name="android:windowBackground">@color/drSurface</item>
+        <item name="android:colorBackground">@color/drSurface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorPrimary">@color/drPrimary</item>
+        <item name="colorOnPrimary">@color/drOnPrimary</item>
+        <item name="colorPrimaryContainer">@color/drPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/drOnPrimaryContainer</item>
+        <item name="colorSecondary">@color/drSecondary</item>
+        <item name="colorOnSecondary">@color/drOnSecondary</item>
+        <item name="colorSecondaryContainer">@color/drSecondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/drOnSecondaryContainer</item>
+        <item name="colorTertiary">@color/drTertiary</item>
+        <item name="colorOnTertiary">@color/drOnTertiary</item>
+        <item name="colorTertiaryContainer">@color/drTertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/drOnTertiaryContainer</item>
+        <item name="colorSurface">@color/drSurface</item>
+        <item name="colorOnSurface">@color/drOnSurface</item>
+        <item name="colorOnSurfaceVariant">@color/drOnSurfaceVariant</item>
+        <item name="colorSurfaceVariant">@color/drSurfaceVariant</item>
+        <item name="colorSurfaceContainerLowest">@color/drSurfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/drSurfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/drSurfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/drSurfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/drSurfaceContainerHighest</item>
+        <item name="colorOutline">@color/drOutline</item>
+        <item name="colorOutlineVariant">@color/drOutlineVariant</item>
+        <item name="colorError">@color/drError</item>
+        <item name="colorOnError">@color/drOnError</item>
+    </style>
+</resources>

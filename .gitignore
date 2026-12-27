@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+.work/
+**/build/
+local.properties
+*.iml
+*.jks
+
+dist/
+.kotlin/
+*.log
+*.keystore
+.env
+.env.*
+app/src/main/assets/alpine.drx

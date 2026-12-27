@@ -1,0 +1,134 @@
+package	version	architecture	license	origin
+abseil-cpp-raw-logging-internal	20240722.1-r1	aarch64	Apache-2.0	abseil-cpp
+abseil-cpp-strings	20240722.1-r1	aarch64	Apache-2.0	abseil-cpp
+abseil-cpp-strings-internal	20240722.1-r1	aarch64	Apache-2.0	abseil-cpp
+alpine-baselayout	3.7.0-r0	aarch64	GPL-2.0-only	alpine-baselayout
+alpine-baselayout-data	3.7.0-r0	aarch64	GPL-2.0-only	alpine-baselayout
+alpine-keys	2.5-r0	aarch64	MIT	alpine-keys
+alpine-release	3.22.8-r0	aarch64	MIT	alpine-base
+alsa-lib	1.2.14-r0	aarch64	LGPL-2.1-or-later	alsa-lib
+apk-tools	2.14.13-r0	aarch64	GPL-2.0-only	apk-tools
+avahi-libs	0.8-r21	aarch64	LGPL-2.1-or-later	avahi
+brotli-libs	1.1.1-r0	aarch64	MIT	brotli
+busybox	1.37.0-r20	aarch64	GPL-2.0-only	busybox
+busybox-binsh	1.37.0-r20	aarch64	GPL-2.0-only	busybox
+ca-certificates-bundle	20261020-r0	aarch64	MPL-2.0 AND MIT	ca-certificates
+cairo	1.18.4-r0	aarch64	LGPL-2.1-or-later OR MPL-1.1	cairo
+cdparanoia-libs	10.2-r14	aarch64	LGPL-2.1-or-later	cdparanoia
+dbus-libs	1.16.6-r0	aarch64	AFL-2.1 OR GPL-2.0-or-later	dbus
+encodings	1.0.7-r1	aarch64	Public Domain	encodings
+eudev-libs	3.2.14-r5	aarch64	GPL-2.0-or-later	eudev
+font-dejavu	2.37-r6	aarch64	Bitstream-Vera	font-dejavu
+fontconfig	2.15.0-r3	aarch64	MIT	fontconfig
+freetype	2.13.3-r0	aarch64	FTL OR GPL-2.0-or-later	freetype
+fribidi	1.0.16-r1	aarch64	LGPL-2.1-or-later	fribidi
+glib	2.84.4-r0	aarch64	LGPL-2.1-or-later	glib
+gmp	6.3.0-r3	aarch64	LGPL-3.0-or-later OR GPL-2.0-or-later	gmp
+gnutls	3.8.14-r0	aarch64	LGPL-2.1-or-later	gnutls
+graphene	1.10.8-r5	aarch64	MIT	graphene
+graphite2	1.3.14-r6	aarch64	LGPL-2.1-or-later OR MPL-1.1	graphite2
+gst-plugins-base	1.26.3-r0	aarch64	GPL-2.0-or-later AND LGPL-2.0-or-later	gst-plugins-base
+gstreamer	1.26.3-r0	aarch64	LGPL-2.0-or-later	gstreamer
+gstreamer-ptp-helper	1.26.3-r0	aarch64	LGPL-2.0-or-later	gstreamer
+harfbuzz	11.2.1-r0	aarch64	MIT	harfbuzz
+hwdata-pci	0.395-r0	aarch64	GPL-2.0-or-later OR XFree86-1.1	hwdata
+lame-libs	3.100-r5	aarch64	LGPL-2.0-or-later	lame
+lcms2	2.19-r0	aarch64	MIT	lcms2
+libapk2	2.14.13-r0	aarch64	GPL-2.0-only	apk-tools
+libblkid	2.41.6-r1	aarch64	LGPL-2.1-or-later	util-linux
+libbsd	0.12.2-r0	aarch64	BSD-3-Clause	libbsd
+libbz2	1.0.8-r6	aarch64	bzip2-1.0.6	bzip2
+libcamera	0.5.1-r0	aarch64	LGPL-2.1-or-later AND GPL-2.0-or-later	libcamera
+libcamera-ipa	0.5.1-r0	aarch64	LGPL-2.1-or-later AND GPL-2.0-or-later	libcamera
+libcap2	2.78-r0	aarch64	BSD-3-Clause OR GPL-2.0-only	libcap
+libcrypto3	3.5.9-r0	aarch64	Apache-2.0	openssl
+libdrm	2.4.124-r0	aarch64	MIT	libdrm
+libeconf	0.6.3-r0	aarch64	MIT	libeconf
+libelf	0.193-r0	aarch64	GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )	elfutils
+libevdev	1.13.3-r0	aarch64	MIT	libevdev
+libexpat	2.11.0-r0	aarch64	MIT	expat
+libffi	3.8.3-r0	aarch64	MIT	libffi
+libflac	1.4.3-r1	aarch64	BSD-3-Clause AND GPL-2.0-or-later	flac
+libfontenc	1.1.10-r0	aarch64	MIT	libfontenc
+libgcc	14.2.0-r6	aarch64	GPL-2.0-or-later AND LGPL-2.1-or-later	gcc
+libidn2	2.3.7-r0	aarch64	GPL-2.0-or-later OR LGPL-3.0-or-later	libidn2
+libinput-libs	1.28.1-r0	aarch64	MIT	libinput
+libintl	0.24.1-r0	aarch64	LGPL-2.1-or-later	gettext
+libjpeg-turbo	3.1.0-r0	aarch64	BSD-3-Clause AND IJG AND Zlib	libjpeg-turbo
+libmd	1.1.0-r0	aarch64	BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain	libmd
+libmount	2.41.6-r1	aarch64	LGPL-2.1-or-later	util-linux
+libogg	1.3.5-r5	aarch64	BSD-3-Clause	libogg
+libpciaccess	0.18.1-r0	aarch64	X11	libpciaccess
+libpisp	1.2.0-r0	aarch64	BSD-2-Clause	libpisp
+libpng	1.6.59-r0	aarch64	Libpng	libpng
+libsharpyuv	1.5.0-r0	aarch64	BSD-3-Clause	libwebp
+libsndfile	1.2.2-r2	aarch64	LGPL-2.1-or-later	libsndfile
+libssl3	3.5.9-r0	aarch64	Apache-2.0	openssl
+libstdc++	14.2.0-r6	aarch64	GPL-2.0-or-later AND LGPL-2.1-or-later	gcc
+libtasn1	4.21.0-r0	aarch64	LGPL-2.1-or-later	libtasn1
+libtheora	1.1.1-r18	aarch64	BSD-3-Clause	libtheora
+libunistring	1.3-r0	aarch64	GPL-2.0-or-later OR LGPL-3.0-or-later	libunistring
+libunwind	1.8.1-r0	aarch64	MIT	libunwind
+libuv	1.51.0-r0	aarch64	MIT	libuv
+libvorbis	1.3.7-r2	aarch64	BSD-3-Clause	libvorbis
+libwebp	1.5.0-r0	aarch64	BSD-3-Clause	libwebp
+libweston	14.0.2-r1	aarch64	MIT	weston
+libx11	1.8.11-r0	aarch64	X11	libx11
+libxau	1.0.12-r0	aarch64	MIT	libxau
+libxcb	1.17.0-r0	aarch64	MIT	libxcb
+libxdmcp	1.1.5-r1	aarch64	MIT	libxdmcp
+libxext	1.3.6-r2	aarch64	MIT	libxext
+libxft	2.3.8-r3	aarch64	MIT	libxft
+libxi	1.8.2-r0	aarch64	MIT AND X11	libxi
+libxkbcommon	1.8.1-r2	aarch64	MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation	libxkbcommon
+libxml2	2.13.9-r2	aarch64	MIT	libxml2
+libxrender	0.9.12-r0	aarch64	MIT	libxrender
+libxshmfence	1.3.3-r0	aarch64	MIT	libxshmfence
+libxv	1.0.13-r0	aarch64	MIT	libxv
+libxxf86vm	1.1.7-r0	aarch64	MIT	libxxf86vm
+lilv-libs	0.24.26-r0	aarch64	ISC	lilv
+llvm20-libs	20.1.8-r0	aarch64	Apache-2.0	llvm20
+mesa	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mesa-dri-gallium	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mesa-egl	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mesa-gbm	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mesa-gl	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mesa-gles	25.1.9-r0	aarch64	MIT AND SGI-B-2.0 AND BSL-1.0	mesa
+mkfontscale	1.2.3-r1	aarch64	MIT	mkfontscale
+mpg123-libs	1.32.10-r0	aarch64	LGPL-2.1-only	mpg123
+mtdev	1.1.7-r0	aarch64	MIT	mtdev
+musl	1.2.5-r13	aarch64	MIT	musl
+musl-utils	1.2.5-r13	aarch64	MIT AND BSD-2-Clause AND GPL-2.0-or-later	musl
+nettle	3.10.2-r0	aarch64	GPL-2.0-or-later OR LGPL-3.0-or-later	nettle
+opus	1.5.2-r1	aarch64	BSD-3-Clause	opus
+orc	0.4.40-r1	aarch64	BSD-2-Clause	orc
+p11-kit	0.26.2-r0	aarch64	BSD-3-Clause	p11-kit
+pango	1.56.3-r0	aarch64	LGPL-2.1-or-later	pango
+pcre2	10.46-r1	aarch64	BSD-3-Clause	pcre2
+pipewire-libs	1.4.7-r0	aarch64	LGPL-2.1-or-later	pipewire
+pixman	0.46.4-r0	aarch64	MIT	pixman
+roc-toolkit-libs	0.4.0-r1	aarch64	MPL-2.0	roc-toolkit
+scanelf	1.3.8-r1	aarch64	GPL-2.0-only	pax-utils
+serd-libs	0.32.4-r0	aarch64	ISC	serd
+sord-libs	0.16.18-r0	aarch64	ISC	sord
+speexdsp	1.2.1-r2	aarch64	BSD-3-Clause	speexdsp
+spirv-tools	1.4.313.0-r0	aarch64	Apache-2.0	spirv-tools
+sratom	0.6.18-r0	aarch64	ISC	sratom
+ssl_client	1.37.0-r20	aarch64	GPL-2.0-only	busybox
+wayland-libs-client	1.23.1-r3	aarch64	MIT	wayland
+wayland-libs-cursor	1.23.1-r3	aarch64	MIT	wayland
+wayland-libs-egl	1.23.1-r3	aarch64	MIT	wayland
+wayland-libs-server	1.23.1-r3	aarch64	MIT	wayland
+webrtc-audio-processing-2	2.1-r0	aarch64	custom	webrtc-audio-processing-2
+weston	14.0.2-r1	aarch64	MIT	weston
+weston-backend-wayland	14.0.2-r1	aarch64	MIT	weston
+weston-clients	14.0.2-r1	aarch64	MIT	weston
+weston-shell-desktop	14.0.2-r1	aarch64	MIT	weston
+weston-terminal	14.0.2-r1	aarch64	MIT	weston
+wev	1.0.0-r1	aarch64	MIT	wev
+xkeyboard-config	2.43-r0	aarch64	MIT	xkeyboard-config
+xz-libs	5.8.5-r0	aarch64	GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later	xz
+yaml	0.2.5-r2	aarch64	MIT	yaml
+zix-libs	0.6.2-r0	aarch64	ISC	zix
+zlib	1.3.2-r1	aarch64	Zlib	zlib
+zstd-libs	1.6.0-r1	aarch64	BSD-3-Clause OR GPL-2.0-or-later	zstd

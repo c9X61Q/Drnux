@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd /root
+export XDG_RUNTIME_DIR=/run/drnux
+export GDK_BACKEND=wayland QT_QPA_PLATFORM=wayland
+case "$1" in
+  desktop) exec weston --backend=wayland --renderer=pixman --fullscreen --idle-time=0 --socket=desktop ;;
+  touch) exec weston-simple-touch ;;
+  *) exit 2 ;;
+esac

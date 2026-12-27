@@ -1,0 +1,106 @@
+#!/bin/sh
+set -eu
+os=$1
+session=$2
+if [ -n "${3:-}" ]; then printf '%s\n' "$3" > /etc/resolv.conf; fi
+
+prepare_mobile_shell() (
+    # The Mobile Shell assumes a lock screen is always available. Generate
+    # two overrides from the installed package, preserving the other resources.
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    library=/usr/lib/gnome-shell/libshell-16.so
+    apk add --no-cache --virtual .drnux-mobile-tools binutils
+    objcopy --dump-section ".gresource.shell_js_resources=$tmp/shell.gresource" "$library" "$tmp/shell.so"
+    mkdir -p "$tmp/ui"
+    for module in main messageTray; do
+        gjs -c 'const {Gio} = imports.gi;
+            const resource = Gio.Resource.load(ARGV[0]);
+            const data = resource.lookup_data("/org/gnome/shell/ui/" + ARGV[1] + ".js", 0);
+            print(new TextDecoder().decode(data.get_data()));' \
+            "$tmp/shell.gresource" "$module" > "$tmp/$module.js"
+    done
+    grep -Fq '    powerManager = new PowerManager.PowerManager();' "$tmp/main.js"
+    grep -Fq '!Main.screenShield.active' "$tmp/messageTray.js"
+    sed 's/^    powerManager = new/    if (screenShield) powerManager = new/' "$tmp/main.js" > "$tmp/ui/main.js"
+    sed 's/!Main\.screenShield\.active/!Main.screenShield?.active/' "$tmp/messageTray.js" > "$tmp/ui/messageTray.js"
+    destination=/usr/local/share/drnux/shell/ui
+    mkdir -p "$destination"
+    for module in main messageTray; do install -m 644 "$tmp/ui/$module.js" "$destination/$module.js"; done
+    apk del .drnux-mobile-tools
+)
+case "$os" in
+  ALPINE)
+    case "$session" in
+      XFCE) packages="xfce4-session xfce4-settings xfdesktop xfce4-panel xfwm4 thunar xfce4-terminal adwaita-icon-theme" ;;
+      KDE) packages="kwin plasma-workspace plasma-desktop breeze qt6-qtwayland mesa-dri-gallium mesa-egl mesa-gl" ;;
+      GNOME) packages="gdm gnome-shell polkit-common xrandr mesa-dri-gallium mesa-egl mesa-gl" ;;
+      MOBILE)
+        repo=https://mirror.postmarketos.org/postmarketos/v25.06
+        grep -qxF "$repo" /etc/apk/repositories || echo "$repo" >> /etc/apk/repositories
+        packages="gdm gnome-shell-mobile mutter-mobile networkmanager polkit-common xrandr mesa-dri-gallium mesa-egl mesa-gl" ;;
+      *) exit 2 ;;
+    esac
+    # The PTP helper needs file capabilities that Android app storage cannot set.
+    apk add --no-cache '!gstreamer-ptp-helper' dbus dbus-x11 xwayland xauth $packages
+    if [ "$session" = MOBILE ]; then prepare_mobile_shell; fi
+    ;;
+  DEBIAN|UBUNTU)
+    export DEBIAN_FRONTEND=noninteractive
+    printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
+    chmod 755 /usr/sbin/policy-rc.d
+    printf 'APT::Sandbox::User "root";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/90drnux
+    for sources in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+        [ -f "$sources" ] || continue
+        sed -i 's|http://|https://|g' "$sources"
+    done
+    case "$session" in
+      WESTON) packages="" ;;
+      XFCE) packages="xfce4 xfce4-terminal" ;;
+      KDE) packages="kwin-wayland plasma-workspace plasma-desktop"
+           if [ "$os" = UBUNTU ]; then packages="$packages plasma-workspace-wayland qtwayland5"; else packages="$packages qt6-wayland"; fi ;;
+      GNOME) packages="gnome-shell gnome-settings-daemon x11-xserver-utils" ;;
+      *) exit 2 ;;
+    esac
+    dpkg --configure -a
+    apt-get update -o APT::Update::Error-Mode=any
+    apt-get -y --no-install-recommends install weston fonts-dejavu-core dbus-x11 dbus-daemon xwayland xauth libgl1-mesa-dri $packages
+    apt-get clean
+    ;;
+  ARCH)
+    case "$session" in
+      WESTON) packages="" ;;
+      XFCE) packages="xfce4-session xfce4-settings xfce4-panel xfdesktop xfwm4 thunar xfce4-terminal" ;;
+      KDE) packages="kwin plasma-workspace plasma-desktop breeze qt6-wayland" ;;
+      GNOME) packages="gnome-shell gnome-settings-daemon mutter-devkit xorg-xrandr" ;;
+      *) exit 2 ;;
+    esac
+    printf '%s\n' 'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/$arch/$repo' > /etc/pacman.d/mirrorlist
+    if [ ! -s /etc/pacman.d/gnupg/pubring.gpg ]; then
+        pacman-key --init
+    fi
+    pacman-key --populate archlinuxarm archlinux
+    pacman -Sy --needed --noconfirm archlinuxarm-keyring archlinux-keyring
+    pacman -Su --needed --noconfirm weston ttf-dejavu dbus mesa xorg-xwayland xorg-xauth $packages
+    ;;
+  FEDORA44)
+    case "$session" in
+      WESTON) packages="" ;;
+      XFCE) packages="xfce4-session xfce4-settings xfce4-panel xfdesktop xfwm4 Thunar xfce4-terminal" ;;
+      KDE) packages="kwin-wayland plasma-workspace plasma-desktop qt6-qtwayland" ;;
+      GNOME) packages="gnome-shell gnome-settings-daemon mutter-devkit xrandr" ;;
+      *) exit 2 ;;
+    esac
+    dnf -y --setopt=install_weak_deps=False install weston weston-demo dejavu-sans-fonts dbus-daemon mesa-dri-drivers xorg-x11-server-Xwayland xorg-x11-xauth $packages
+    dnf clean packages
+    ;;
+  *) exit 2 ;;
+esac
+for cmd in weston weston-terminal weston-simple-touch; do
+    command -v "$cmd" || { echo "Missing $cmd"; exit 1; }
+done
+case "$session" in
+  XFCE) command -v xfce4-session; command -v Xwayland ;;
+  KDE) command -v kwin_wayland; command -v plasmashell ;;
+  GNOME|MOBILE) command -v gnome-shell ;;
+esac

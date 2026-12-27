@@ -1,0 +1,108 @@
+origin	aports_commit	packages
+abseil-cpp	e706802dc523d4283241bd6ff6f5435a181edea0	abseil-cpp-raw-logging-internal=20240722.1-r1, abseil-cpp-strings=20240722.1-r1, abseil-cpp-strings-internal=20240722.1-r1
+alpine-base	dd94d896d312c363b34d0f13970fde25def57bb1	alpine-release=3.22.8-r0
+alpine-baselayout	540d8477019887cc6534152e92c3b12676e35d7b	alpine-baselayout=3.7.0-r0, alpine-baselayout-data=3.7.0-r0
+alpine-keys	6d473fb38effb2389f567b29fb7eb27039b3a279	alpine-keys=2.5-r0
+alsa-lib	f6a0cbdd8c10b9768f15f7ba2d84af5df3d4c76b	alsa-lib=1.2.14-r0
+apk-tools	32e10bb0f3fd549bd1cfd9fa90d4761639a2e12e	apk-tools=2.14.13-r0, libapk2=2.14.13-r0
+avahi	05472661376698ae9474d0d23f337c9ca56822fc	avahi-libs=0.8-r21
+brotli	0b8db0af6fbe8b8bc7e50e5f64b2f88bc0d6aa16	brotli-libs=1.1.1-r0
+busybox	2e97d754a30d558f15524b8e422303c8a96832df	busybox=1.37.0-r20, busybox-binsh=1.37.0-r20, ssl_client=1.37.0-r20
+bzip2	33283848034c9885d984c8e8697c645c57324938	libbz2=1.0.8-r6
+ca-certificates	ce7bff87478cd936f5b7031ce822b02d4fdd313a	ca-certificates-bundle=20261020-r0
+cairo	7fe77742880d49da1db854abd16e78073d538983	cairo=1.18.4-r0
+cdparanoia	c878341873168fef6b5c91c8f5c924a1af67c7c3	cdparanoia-libs=10.2-r14
+dbus	381a25c709d4a3c46ee09af802464c08ec6b17e4	dbus-libs=1.16.6-r0
+elfutils	dc9603691bcc8473911a223cfd0f3e713e6a5e2c	libelf=0.193-r0
+encodings	b24a4cdf2a2e4b41de4d78979aa9aae0d1383ebc	encodings=1.0.7-r1
+eudev	8bac74716d06c84627ab02d101fd9d2bafd0a34c	eudev-libs=3.2.14-r5
+expat	e984628726a69f707a8fa20cfa26f40ac602b5de	libexpat=2.11.0-r0
+flac	9c7716c2221405ce7810ba3eaaa1f62d2e646c20	libflac=1.4.3-r1
+font-dejavu	59420f440b2e664f7be1a6e135a3175aab56cd51	font-dejavu=2.37-r6
+fontconfig	51e91d4ddc3af0a24206dad5e43d71a6863f90ba	fontconfig=2.15.0-r3
+freetype	2d656868790548d7f0d43f6caf59c2b2e43eb251	freetype=2.13.3-r0
+fribidi	be0833caee3020f089f02c5d7223e971a9a11ffb	fribidi=1.0.16-r1
+gcc	fbf60319be3bbaf6dd32ef55cc6fb7189e05c266	libgcc=14.2.0-r6, libstdc++=14.2.0-r6
+gettext	215a26431d1b09c56cb2a9ffe10175feb9518fd8	libintl=0.24.1-r0
+glib	9a0d606dfb2af556b9b96a9e8bb511b2bd0ddbed	glib=2.84.4-r0
+gmp	187e3f7791d3390e18bc06969a5f34c385fd883e	gmp=6.3.0-r3
+gnutls	1ea7ebc87c2ec9ee143e9fa0690bfbdc6690af16	gnutls=3.8.14-r0
+graphene	398a5aee3025ec8a4d0d761e448dc86ac777fa09	graphene=1.10.8-r5
+graphite2	33283848034c9885d984c8e8697c645c57324938	graphite2=1.3.14-r6
+gst-plugins-base	bfdcc64034cea5051e4ba2c2b802c360057c47d1	gst-plugins-base=1.26.3-r0
+gstreamer	b5efd63b3d351c551e53f766768e2632860ba14e	gstreamer=1.26.3-r0, gstreamer-ptp-helper=1.26.3-r0
+harfbuzz	c9247a23f6a64eefde9d75b2e6a7c7c7454d8c83	harfbuzz=11.2.1-r0
+hwdata	384053bb3c4e39ea7b97de07cabfdf6b72cd26ae	hwdata-pci=0.395-r0
+lame	ffd76e0bae9921b604c4d3fab6e236e6c7b4039a	lame-libs=3.100-r5
+lcms2	c18abc13b5191e9d886a47526415c5db490df195	lcms2=2.19-r0
+libbsd	02365e78d654a7beb23fd35d7d69f4a649009ede	libbsd=0.12.2-r0
+libcamera	446257c74855f9726e947d3d2d222366e259bba6	libcamera=0.5.1-r0, libcamera-ipa=0.5.1-r0
+libcap	f1c200cd047f2bbd6dfffc9ddb73d9e3a980cdea	libcap2=2.78-r0
+libdrm	b8caec52f2b5014431a3ac8e53e37414ec9836e4	libdrm=2.4.124-r0
+libeconf	1e0aa723fba50417893fe5f6cf72f76d044b8192	libeconf=0.6.3-r0
+libevdev	8cd6f2bc8f9abeb4b3d2a74a41f77f44f978a3a8	libevdev=1.13.3-r0
+libffi	8f614ad274e9bd2ea687a1b93ff2d5b3c9677111	libffi=3.8.3-r0
+libfontenc	d9e6181698136a165741c3b0b73332959dbf2ac4	libfontenc=1.1.10-r0
+libidn2	1cdcdd0eccbee1f60078417a7aaf83f92f6e6754	libidn2=2.3.7-r0
+libinput	9f3fdac88413f807dcd43098fe26dc6e15ba2561	libinput-libs=1.28.1-r0
+libjpeg-turbo	a78c772b57d3dd6b70cdfd239493112b396a0485	libjpeg-turbo=3.1.0-r0
+libmd	73e716067b9edc32c4cc7818cb7d206e57fdde15	libmd=1.1.0-r0
+libogg	9c7716c2221405ce7810ba3eaaa1f62d2e646c20	libogg=1.3.5-r5
+libpciaccess	9bda3b34ae265f5b18e3e0de94261e63dbe8d586	libpciaccess=0.18.1-r0
+libpisp	ae1ce002897411bce7e2cadb59ad86aa28d2abc4	libpisp=1.2.0-r0
+libpng	e95748873fa2f7e0e54cf27557fe0deff27b6c80	libpng=1.6.59-r0
+libsndfile	d93859baa482b061e8c2c9ce96f9253972147bed	libsndfile=1.2.2-r2
+libtasn1	720f0a85f776c2020d1c4f420b849673cfc1213f	libtasn1=4.21.0-r0
+libtheora	33283848034c9885d984c8e8697c645c57324938	libtheora=1.1.1-r18
+libunistring	22200a467cea998010743cc288889dbde0496d4a	libunistring=1.3-r0
+libunwind	7ffe0d54e25ac6f4a53bdf0e7d7814802ee0548c	libunwind=1.8.1-r0
+libuv	0a3c27d7a1c6d7c04e9ab76a55d96e3bf1ab44d2	libuv=1.51.0-r0
+libvorbis	fc95c59998285564fbcb0bfb2443898c62e10171	libvorbis=1.3.7-r2
+libwebp	5494fdecea7831c01f277cf8ca80719d02f47771	libsharpyuv=1.5.0-r0, libwebp=1.5.0-r0
+libx11	857ef3b9553dcb3927c61119359520902fd2f710	libx11=1.8.11-r0
+libxau	c911b00ecb8f42c3281d4be61ce9acb4fe985a14	libxau=1.0.12-r0
+libxcb	56abd9107430e190174cbc368cf4d9faa6bdd758	libxcb=1.17.0-r0
+libxdmcp	614e9166706cec427fc3d907b8d981390a42e088	libxdmcp=1.1.5-r1
+libxext	614e9166706cec427fc3d907b8d981390a42e088	libxext=1.3.6-r2
+libxft	614e9166706cec427fc3d907b8d981390a42e088	libxft=2.3.8-r3
+libxi	c8f6e25cf06e780fa669e89d6b1468edeac5714b	libxi=1.8.2-r0
+libxkbcommon	0bbcc16cbd21758cab1ee29c487e85ba8dc4f3b9	libxkbcommon=1.8.1-r2
+libxml2	f08157816b73e90320b4958932dccf76c6412bd1	libxml2=2.13.9-r2
+libxrender	74030d4140b68e8d4d36a357751f156ab31840c2	libxrender=0.9.12-r0
+libxshmfence	8bac74716d06c84627ab02d101fd9d2bafd0a34c	libxshmfence=1.3.3-r0
+libxv	9ce32dfd15fa7aa84849ad3f5ec8e8044ac93b07	libxv=1.0.13-r0
+libxxf86vm	1d33cdc5eccb275f8411d55b72958858dc4f53fd	libxxf86vm=1.1.7-r0
+lilv	7a9fe8d68c81cd19dd49d1bf2f9f67cdd17105f9	lilv-libs=0.24.26-r0
+llvm20	9cf763a63d7ef49e00a4c6becac86468771fe592	llvm20-libs=20.1.8-r0
+mesa	dd9d35b82a5100ea5a3440943a74ab3bf71db4e5	mesa=25.1.9-r0, mesa-dri-gallium=25.1.9-r0, mesa-egl=25.1.9-r0, mesa-gbm=25.1.9-r0, mesa-gl=25.1.9-r0, mesa-gles=25.1.9-r0
+mkfontscale	d3b558e1b8572decb53ac74fe4f3a5393fdb2eb9	mkfontscale=1.2.3-r1
+mpg123	b26999d341a7d5c9a76cf5a2fba35bcefd27d971	mpg123-libs=1.32.10-r0
+mtdev	6867e384dbfbd0b8efadbca989e9778190e89496	mtdev=1.1.7-r0
+musl	ddaf59b84bc6983a37d6e24d2210c2c4791642bb	musl=1.2.5-r13, musl-utils=1.2.5-r13
+nettle	d1a58b83bd3186946ce6c0d5e1ee2bf9a8592bec	nettle=3.10.2-r0
+openssl	b6d0d5c5639c0034e9073c39e9ff139e28e71818	libcrypto3=3.5.9-r0, libssl3=3.5.9-r0
+opus	398a5aee3025ec8a4d0d761e448dc86ac777fa09	opus=1.5.2-r1
+orc	8bac74716d06c84627ab02d101fd9d2bafd0a34c	orc=0.4.40-r1
+p11-kit	63236622fcbb6476e5727bb6213fcd48fe7ff6fc	p11-kit=0.26.2-r0
+pango	7072d5b4762ad6280669406526c5f391e444800e	pango=1.56.3-r0
+pax-utils	9818c555f344e3085d0dd1f3d917d8e23e244cb1	scanelf=1.3.8-r1
+pcre2	f5ca111ded52f3c1f4298b09e118af54fba80aa1	pcre2=10.46-r1
+pipewire	2edae09896c4e1e6563ab6f8ec9ca032f4f26992	pipewire-libs=1.4.7-r0
+pixman	43db2f639237fba90ef09320e83f847561d9b0fc	pixman=0.46.4-r0
+roc-toolkit	abecfaf3def832a14984011a75c1d9a3b536b7c1	roc-toolkit-libs=0.4.0-r1
+serd	f7ee2ce8b501673aab324f6ea8e846956b2df6f6	serd-libs=0.32.4-r0
+sord	3e0200da7a37f7a5cc00a9bb48ff6ba8213dda6f	sord-libs=0.16.18-r0
+speexdsp	33283848034c9885d984c8e8697c645c57324938	speexdsp=1.2.1-r2
+spirv-tools	5e92a103a8ac7baea97f089965f902c4b738c191	spirv-tools=1.4.313.0-r0
+sratom	8693ee0ed4bed2530f7f31355b9bb80ef8aedefa	sratom=0.6.18-r0
+util-linux	b91fb14e28957c6f5a13c02eb9ec136c82ebd50e	libblkid=2.41.6-r1, libmount=2.41.6-r1
+wayland	4abf33c74f2d6576e60fa01507040e9137709fc1	wayland-libs-client=1.23.1-r3, wayland-libs-cursor=1.23.1-r3, wayland-libs-egl=1.23.1-r3, wayland-libs-server=1.23.1-r3
+webrtc-audio-processing-2	bef0cada1f8c1c62c9a18fee6532cb2d3656a1c4	webrtc-audio-processing-2=2.1-r0
+weston	562e4595bac9444c612bef30c22371b45fbadd18	libweston=14.0.2-r1, weston=14.0.2-r1, weston-backend-wayland=14.0.2-r1, weston-clients=14.0.2-r1, weston-shell-desktop=14.0.2-r1, weston-terminal=14.0.2-r1
+wev	39e057e04ccde76204f666f2b9d58bd9f0fad5c6	wev=1.0.0-r1
+xkeyboard-config	4f37a562ee62763122c3f5d5060f2ee6ba0d01ea	xkeyboard-config=2.43-r0
+xz	289357ec7195af033bf305dd199f2a414d8d264a	xz-libs=5.8.5-r0
+yaml	8bac74716d06c84627ab02d101fd9d2bafd0a34c	yaml=0.2.5-r2
+zix	52e48ad0f5f636c5135edf6005de3423f42661a5	zix-libs=0.6.2-r0
+zlib	121fc97db0e7c59db704891b6d7ef83ae5df2cc2	zlib=1.3.2-r1
+zstd	6976715f48fa7f64eff750fa550f4047844b521a	zstd-libs=1.6.0-r1
